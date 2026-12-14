@@ -35,7 +35,25 @@
   .pic{height:165px;min-height:165px;flex-basis:165px}
   .body{min-height:135px}
 }
-.pix-section{max-width:1180px;margin:22px auto 34px;padding:30px 5%;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.pix-section{max-width:1180px;margin:22px auto 34px;padding:0;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.pix-toggle{width:100%;border:0;background:transparent;padding:23px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;text-align:left;color:var(--wine)}
+.pix-toggle-copy{display:flex;flex-direction:column;gap:3px}
+.pix-toggle-copy .section-kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--terracotta)}
+.pix-toggle-copy strong{font: bold clamp(21px,3vw,28px) Georgia,serif}
+.pix-toggle-copy small{font-size:13px;color:var(--muted)}
+.pix-toggle-icon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#f6eddf;color:var(--burgundy);font-size:25px;transition:transform .2s}
+.pix-section.is-open .pix-toggle-icon{transform:rotate(45deg)}
+.pix-content{padding:0 5% 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.pix-content h2{margin:5px 0 10px;color:var(--wine);font-size:clamp(23px,3vw,32px)}
+.pix-content p{margin:8px 0;color:var(--muted)}
+.pix-key{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pix-key code{padding:10px 13px;border-radius:10px;background:#f7f1e9;color:var(--wine);overflow-wrap:anywhere}
+.pix-qr{display:flex;justify-content:center;align-items:center;min-height:170px}
+.pix-qr img{max-width:190px;max-height:190px;object-fit:contain;border-radius:12px}
+.pix-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pix-form input{flex:1;min-width:150px}
+.pix-note{font-size:13px!important}
+@media(max-width:720px){.pix-toggle{padding:20px 18px}.pix-content{grid-template-columns:1fr;padding:0 20px 24px}.pix-qr{min-height:100px}.pix-qr img{max-width:150px;max-height:150px}.pix-form{flex-direction:column}.pix-form input,.pix-form button{width:100%;min-width:0}}
 .pix-section h2{margin:5px 0 10px;color:var(--wine);font-size:clamp(23px,3vw,32px)}
 .pix-section p{margin:8px 0;color:var(--muted)}
 .pix-key{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
@@ -49,21 +67,30 @@
 </style></head><body>
 <header class="bar"><div class="brand">JUNIOR & VITTORIA</div><button class="btn alt" onclick="openAdmin()">Área administrativa</button></header>
 <section class="hero"><div class="hero-content"><div class="eyebrow">Um novo capítulo começa aqui</div><h1>Um lar, uma história.</h1><p>Um espaço para reunir carinho, aconchego e os pequenos detalhes que fazem uma casa virar lar. Escolha um presente para fazer parte dessa nova fase.</p><button class="btn" onclick="document.getElementById('guest').scrollIntoView({behavior:'smooth'})">Conhecer a lista <span aria-hidden="true">↓</span></button></div></section>
-<main class="wrap"><section class="palette-strip" aria-label="Paleta de cores"><div class="palette-heading"><strong>Nossa paleta de cores</strong><span>Os tons escolhidos para celebrar esse novo lar</span></div><div class="palette-colors"><div class="palette-color"><span class="palette-swatch" style="background:#ffffff"></span><div><strong>Branco</strong><small>#FFFFFF</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#d8c5ad"></span><div><strong>Bege</strong><small>#D8C5AD</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#4b101b"></span><div><strong>Vinho</strong><small>#4B101B</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#171516"></span><div><strong>Preto</strong><small>#171516</small></div></div></div></section><section class="pix-section" id="pix">
- <div>
-  <div class="section-kicker">Uma forma especial de presentear</div>
-  <h2>Presenteie também com Pix</h2>
-  <p>Se preferir, você pode contribuir com um Pix a partir de R$ 60. Esse carinho vai nos ajudar a escolher outros detalhes para nossa casa e transformar nosso cantinho em um lar ainda mais especial. Qualquer valor a partir do mínimo será recebido com muito amor!</p>
-  <p class="pix-note">E se não puder contribuir por Pix, não se preocupe: escolher um presente da nossa lista também vai nos deixar muito felizes. O mais importante é ter você com a gente!</p>
-  <div id="pixPublicDetails"></div>
-  <div class="pix-form">
-   <input id="pixGuestName" placeholder="Seu nome" maxlength="100" aria-label="Seu nome">
-   <input id="pixAmount" type="number" min="60" step="1" placeholder="Valor (mínimo R$ 60)" aria-label="Valor do Pix">
-   <button class="btn" onclick="sendPixWhatsApp()">Enviar pelo WhatsApp</button>
+<main class="wrap"><section class="palette-strip" aria-label="Paleta de cores"><div class="palette-heading"><strong>Nossa paleta de cores</strong><span>Os tons escolhidos para celebrar esse novo lar</span></div><div class="palette-colors"><div class="palette-color"><span class="palette-swatch" style="background:#ffffff"></span><div><strong>Branco</strong><small>#FFFFFF</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#d8c5ad"></span><div><strong>Bege</strong><small>#D8C5AD</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#4b101b"></span><div><strong>Vinho</strong><small>#4B101B</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#171516"></span><div><strong>Preto</strong><small>#171516</small></div></div></div></section><section class="pix-section pix-collapsed" id="pix">
+ <button class="pix-toggle" id="pixToggle" type="button" aria-expanded="false" aria-controls="pixContent" onclick="togglePixDetails()">
+  <span class="pix-toggle-copy">
+   <span class="section-kicker">Uma forma especial de presentear</span>
+   <strong>Presentear por Pix</strong>
+   <small>Toque para ver os detalhes</small>
+  </span>
+  <span class="pix-toggle-icon" aria-hidden="true">＋</span>
+ </button>
+ <div class="pix-content hidden" id="pixContent">
+  <div>
+   <h2>Presenteie também com Pix</h2>
+   <p>Se preferir, você pode contribuir com um Pix a partir de R$ 60. Esse carinho vai nos ajudar a escolher outros detalhes para nossa casa e transformar nosso cantinho em um lar ainda mais especial. Qualquer valor a partir do mínimo será recebido com muito amor!</p>
+   <p class="pix-note">E se não puder contribuir por Pix, não se preocupe: escolher um presente da nossa lista também vai nos deixar muito felizes. O mais importante é ter você com a gente!</p>
+   <div id="pixPublicDetails"></div>
+   <div class="pix-form">
+    <input id="pixGuestName" placeholder="Seu nome" maxlength="100" aria-label="Seu nome">
+    <input id="pixAmount" type="number" min="60" step="1" placeholder="Valor (mínimo R$ 60)" aria-label="Valor do Pix">
+    <button class="btn" onclick="sendPixWhatsApp()">Enviar pelo WhatsApp</button>
+   </div>
+   <p class="pix-note">Ao clicar, o WhatsApp abrirá com a mensagem pronta. É só conferir e enviar.</p>
   </div>
-  <p class="pix-note">Ao clicar, o WhatsApp abrirá com a mensagem pronta. É só conferir e enviar.</p>
+  <div class="pix-qr" id="pixQrPublic"></div>
  </div>
- <div class="pix-qr" id="pixQrPublic"></div>
 </section>
 <section id="guest"><div class="head"><div><div class="section-kicker">Um gesto que vira lembrança</div><h2>Lista de presentes</h2><div class="muted">Escolha com carinho algo para fazer parte do nosso lar.</div></div><span id="count" class="cat"></span></div>
 <div class="filters"><input id="search" placeholder="Buscar presente..." oninput="render()"><select id="cat" onchange="render()"><option value="">Todas as categorias</option></select></div><div id="grid" class="grid"></div><p class="muted" style="font-size:12px">Ao selecionar um presente, a escolha será salva online e ele ficará indisponível para os outros convidados.</p></section>
@@ -153,6 +180,17 @@ async function loadPixSettings(){
   if(data)pixSettings={pixKey:data.chave_pix||'',qrCode:data.qr_code||'',whatsapp:data.whatsapp||''};
  }catch(e){console.warn('Configurações Pix ainda não disponíveis. Execute o SQL indicado.',e);}
  renderPixPublic();
+}
+function togglePixDetails(){
+ const section=document.getElementById('pix');
+ const content=document.getElementById('pixContent');
+ const toggle=document.getElementById('pixToggle');
+ if(!section||!content||!toggle)return;
+ const opening=content.classList.contains('hidden');
+ content.classList.toggle('hidden',!opening);
+ section.classList.toggle('is-open',opening);
+ toggle.setAttribute('aria-expanded',String(opening));
+ toggle.querySelector('.pix-toggle-icon').textContent=opening?'−':'＋';
 }
 function renderPixPublic(){
  const details=document.getElementById('pixPublicDetails'),qr=document.getElementById('pixQrPublic');
