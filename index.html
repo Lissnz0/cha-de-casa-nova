@@ -35,18 +35,56 @@
   .pic{height:165px;min-height:165px;flex-basis:165px}
   .body{min-height:135px}
 }
+.pix-section{max-width:1180px;margin:22px auto 34px;padding:30px 5%;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+.pix-section h2{margin:5px 0 10px;color:var(--wine);font-size:clamp(23px,3vw,32px)}
+.pix-section p{margin:8px 0;color:var(--muted)}
+.pix-key{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.pix-key code{padding:10px 13px;border-radius:10px;background:#f7f1e9;color:var(--wine);overflow-wrap:anywhere}
+.pix-qr{display:flex;justify-content:center;align-items:center;min-height:170px}
+.pix-qr img{max-width:190px;max-height:190px;object-fit:contain;border-radius:12px}
+.pix-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pix-form input{flex:1;min-width:150px}
+.pix-note{font-size:13px!important}
+@media(max-width:720px){.pix-section{grid-template-columns:1fr;padding:24px 20px}.pix-qr{min-height:100px}.pix-qr img{max-width:150px;max-height:150px}}
 </style></head><body>
 <header class="bar"><div class="brand">JUNIOR & VITTORIA</div><button class="btn alt" onclick="openAdmin()">Área administrativa</button></header>
 <section class="hero"><div class="hero-content"><div class="eyebrow">Um novo capítulo começa aqui</div><h1>Um lar, uma história.</h1><p>Um espaço para reunir carinho, aconchego e os pequenos detalhes que fazem uma casa virar lar. Escolha um presente para fazer parte dessa nova fase.</p><button class="btn" onclick="document.getElementById('guest').scrollIntoView({behavior:'smooth'})">Conhecer a lista <span aria-hidden="true">↓</span></button></div></section>
-<main class="wrap"><section class="palette-strip" aria-label="Paleta de cores"><div class="palette-heading"><strong>Nossa paleta de cores</strong><span>Os tons escolhidos para celebrar esse novo lar</span></div><div class="palette-colors"><div class="palette-color"><span class="palette-swatch" style="background:#ffffff"></span><div><strong>Branco</strong><small>#FFFFFF</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#d8c5ad"></span><div><strong>Bege</strong><small>#D8C5AD</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#4b101b"></span><div><strong>Vinho</strong><small>#4B101B</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#171516"></span><div><strong>Preto</strong><small>#171516</small></div></div></div></section><section id="guest"><div class="head"><div><div class="section-kicker">Um gesto que vira lembrança</div><h2>Lista de presentes</h2><div class="muted">Escolha com carinho algo para fazer parte do nosso lar.</div></div><span id="count" class="cat"></span></div>
-<div class="filters"><input id="search" placeholder="Buscar presente..." oninput="render()"><select id="cat" onchange="render()"><option value="">Todas as categorias</option></select></div><div id="grid" class="grid"></div><p class="muted" style="font-size:12px">Ao selecionar um presente, ele ficará reservado e indisponível para os outros convidados neste navegador.</p></section>
+<main class="wrap"><section class="palette-strip" aria-label="Paleta de cores"><div class="palette-heading"><strong>Nossa paleta de cores</strong><span>Os tons escolhidos para celebrar esse novo lar</span></div><div class="palette-colors"><div class="palette-color"><span class="palette-swatch" style="background:#ffffff"></span><div><strong>Branco</strong><small>#FFFFFF</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#d8c5ad"></span><div><strong>Bege</strong><small>#D8C5AD</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#4b101b"></span><div><strong>Vinho</strong><small>#4B101B</small></div></div><div class="palette-color"><span class="palette-swatch" style="background:#171516"></span><div><strong>Preto</strong><small>#171516</small></div></div></div></section><section class="pix-section" id="pix">
+ <div>
+  <div class="section-kicker">Uma forma especial de presentear</div>
+  <h2>Presenteie também com Pix</h2>
+  <p>Se preferir, você pode contribuir com um Pix a partir de R$ 60. Esse carinho vai nos ajudar a escolher outros detalhes para nossa casa e transformar nosso cantinho em um lar ainda mais especial. Qualquer valor a partir do mínimo será recebido com muito amor!</p>
+  <p class="pix-note">E se não puder contribuir por Pix, não se preocupe: escolher um presente da nossa lista também vai nos deixar muito felizes. O mais importante é ter você com a gente!</p>
+  <div id="pixPublicDetails"></div>
+  <div class="pix-form">
+   <input id="pixGuestName" placeholder="Seu nome" maxlength="100" aria-label="Seu nome">
+   <input id="pixAmount" type="number" min="60" step="1" placeholder="Valor (mínimo R$ 60)" aria-label="Valor do Pix">
+   <button class="btn" onclick="sendPixWhatsApp()">Enviar pelo WhatsApp</button>
+  </div>
+  <p class="pix-note">Ao clicar, o WhatsApp abrirá com a mensagem pronta. É só conferir e enviar.</p>
+ </div>
+ <div class="pix-qr" id="pixQrPublic"></div>
+</section>
+<section id="guest"><div class="head"><div><div class="section-kicker">Um gesto que vira lembrança</div><h2>Lista de presentes</h2><div class="muted">Escolha com carinho algo para fazer parte do nosso lar.</div></div><span id="count" class="cat"></span></div>
+<div class="filters"><input id="search" placeholder="Buscar presente..." oninput="render()"><select id="cat" onchange="render()"><option value="">Todas as categorias</option></select></div><div id="grid" class="grid"></div><p class="muted" style="font-size:12px">Ao selecionar um presente, a escolha será salva online e ele ficará indisponível para os outros convidados.</p></section>
 <section id="admin" class="hidden"><div id="login" class="panel" style="max-width:430px;margin:35px auto"><h2 style="font:normal 29px Georgia">Acesso administrativo</h2><p class="muted">Entre com as credenciais de administrador.</p><div class="field"><label>Login</label><input id="admuser" autocomplete="username"></div><div class="field"><label>Senha</label><input id="admpass" type="password" autocomplete="current-password"></div><button class="btn" style="width:100%" onclick="login()">Entrar</button><p id="loginerr" class="muted"></p><button class="btn alt" style="width:100%;margin-top:8px" onclick="back()">Voltar</button></div>
-<div id="dash" class="hidden"><div class="head"><div><div class="cat">Painel privado</div><h2>Gerenciar o chá</h2></div><div class="admin-tools"><button class="btn alt" onclick="exportData()">Exportar backup</button><button class="btn alt" onclick="logout()">Sair</button></div></div><div class="stats"><div class="stat">Presentes<strong id="nitems">0</strong></div><div class="stat">Selecionados<strong id="nres">0</strong></div><div class="stat">Disponíveis<strong id="navailable">0</strong></div></div><div class="panel"><h3>Presentes selecionados</h3><div class="tablewrap"><table><thead><tr><th>Convidado</th><th>Presente</th><th>Data</th><th>Ação</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="panel" id="giftform"><h3 id="formtitle">Adicionar presente</h3><input id="editid" type="hidden"><div class="field"><label>Nome do presente</label><input id="newname" placeholder="Ex.: Jogo de panelas"></div><div class="field"><label>Categoria</label><input id="newcat" placeholder="Ex.: Cozinha"></div><div class="field"><label>Link da foto (opcional)</label><input id="newimageurl" type="url" placeholder="https://..." oninput="previewImageUrl()"></div><div class="field"><label>Ou envie uma foto do computador</label><input id="newimagefile" type="file" accept="image/*" onchange="previewSelectedImage()"><div class="help">A imagem será reduzida para ocupar menos espaço neste navegador.</div></div><div class="field"><label>Prévia da foto</label><div id="imagepreview" class="pic" style="height:125px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><span class="help">A foto aparecerá aqui</span></div></div><div class="admin-tools"><button class="btn" id="savegiftbtn" onclick="saveGift()">Salvar presente</button><button class="btn alt" onclick="clearGiftForm()">Limpar</button></div></div><div class="panel"><h3>Lista de presentes cadastrados</h3><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Presente</th><th>Status</th><th>Ações</th></tr></thead><tbody id="giftrows"></tbody></table></div><p class="help">Os dados e fotos ficam salvos somente neste navegador/dispositivo. Use “Exportar backup” para guardar uma cópia dos dados.</p></div></div></section></main><footer class="foot">Com carinho, Junior & Vittoria · Chá da Casa Nova</footer><div id="modal"></div>
+<div id="dash" class="hidden"><div class="head"><div><div class="cat">Painel privado</div><h2>Gerenciar o chá</h2></div><div class="admin-tools"><button class="btn alt" onclick="exportData()">Exportar backup</button><button class="btn alt" onclick="logout()">Sair</button></div></div><div class="stats"><div class="stat">Presentes<strong id="nitems">0</strong></div><div class="stat">Selecionados<strong id="nres">0</strong></div><div class="stat">Disponíveis<strong id="navailable">0</strong></div></div><div class="panel"><h3>Presentes selecionados</h3><div class="tablewrap"><table><thead><tr><th>Convidado</th><th>Presente</th><th>Data</th><th>Ação</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="panel" id="pixAdminForm">
+ <h3>Configurar presente por Pix e WhatsApp</h3>
+ <p class="help">Essas informações aparecerão para todos os convidados no site.</p>
+ <div class="field"><label>Chave Pix</label><input id="adminPixKey" placeholder="Digite sua chave Pix"></div>
+ <div class="field"><label>QR Code Pix (link da imagem, opcional)</label><input id="adminPixQrUrl" type="url" placeholder="https://..." oninput="previewPixQrUrl()"></div>
+ <div class="field"><label>Ou envie a imagem do QR Code</label><input id="adminPixQrFile" type="file" accept="image/*" onchange="previewPixQrFile()"></div>
+ <div class="field"><label>Prévia do QR Code</label><div id="adminPixQrPreview" style="min-height:80px"></div></div>
+ <div class="field"><label>WhatsApp com código do país e DDD</label><input id="adminWhatsapp" inputmode="numeric" placeholder="Ex.: 5581999999999"><div class="help">Use apenas números, incluindo 55 + DDD + número.</div></div>
+ <div class="admin-tools"><button class="btn" onclick="savePixSettings()">Salvar configurações</button></div>
+</div>
+<div class="panel" id="giftform"><h3 id="formtitle">Adicionar presente</h3><input id="editid" type="hidden"><div class="field"><label>Nome do presente</label><input id="newname" placeholder="Ex.: Jogo de panelas"></div><div class="field"><label>Categoria</label><input id="newcat" placeholder="Ex.: Cozinha"></div><div class="field"><label>Link da foto (opcional)</label><input id="newimageurl" type="url" placeholder="https://..." oninput="previewImageUrl()"></div><div class="field"><label>Ou envie uma foto do computador</label><input id="newimagefile" type="file" accept="image/*" onchange="previewSelectedImage()"><div class="help">A imagem será reduzida para ocupar menos espaço neste navegador.</div></div><div class="field"><label>Prévia da foto</label><div id="imagepreview" class="pic" style="height:125px;border:1px solid var(--line);border-radius:12px;overflow:hidden"><span class="help">A foto aparecerá aqui</span></div></div><div class="admin-tools"><button class="btn" id="savegiftbtn" onclick="saveGift()">Salvar presente</button><button class="btn alt" onclick="clearGiftForm()">Limpar</button></div></div><div class="panel"><h3>Lista de presentes cadastrados</h3><div class="tablewrap"><table><thead><tr><th>Foto</th><th>Presente</th><th>Status</th><th>Ações</th></tr></thead><tbody id="giftrows"></tbody></table></div><p class="help">Os dados e fotos ficam salvos somente neste navegador/dispositivo. Use “Exportar backup” para guardar uma cópia dos dados.</p></div></div></section></main><footer class="foot">Com carinho, Junior & Vittoria · Chá da Casa Nova</footer><div id="modal"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://kzghudwhkxirendwzjfm.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_ufFCAemFPraCkPrcPwm4iw_YGpYI6B4';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let pixSettings={pixKey:'',qrCode:'',whatsapp:''};
 const initial=[];
 const KEY='junior_vittoria_gifts_v2',RKEY='junior_vittoria_reservations_v2';
 const mlSearch=name=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(name.trim().replace(/\s+/g,'-'));
@@ -108,6 +146,60 @@ async function save(){
   localStorage.setItem(KEY,JSON.stringify(gifts));localStorage.setItem(RKEY,JSON.stringify(reservations));return true;
  }catch(e){console.error('Erro ao salvar no Supabase:',e);alert('Não foi possível salvar online. Confira a conexão e as permissões do Supabase. Detalhe: '+(e.message||e));return false}
 }
+async function loadPixSettings(){
+ try{
+  const {data,error}=await supabaseClient.from('configuracoes').select('*').eq('id',1).maybeSingle();
+  if(error)throw error;
+  if(data)pixSettings={pixKey:data.chave_pix||'',qrCode:data.qr_code||'',whatsapp:data.whatsapp||''};
+ }catch(e){console.warn('Configurações Pix ainda não disponíveis. Execute o SQL indicado.',e);}
+ renderPixPublic();
+}
+function renderPixPublic(){
+ const details=document.getElementById('pixPublicDetails'),qr=document.getElementById('pixQrPublic');
+ if(!details||!qr)return;
+ details.innerHTML=pixSettings.pixKey?`<div class="pix-key"><strong>Chave Pix:</strong><code>${esc(pixSettings.pixKey)}</code><button class="btn alt" onclick="copyPixKey()">Copiar chave</button></div>`:'<p class="pix-note">A chave Pix será informada em breve.</p>';
+ qr.innerHTML=pixSettings.qrCode?`<img src="${esc(pixSettings.qrCode)}" alt="QR Code para pagamento via Pix">`:'';
+}
+function copyPixKey(){
+ if(!pixSettings.pixKey){alert('A chave Pix ainda não foi cadastrada.');return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pixSettings.pixKey).then(()=>alert('Chave Pix copiada!')).catch(()=>alert('Não foi possível copiar automaticamente. Selecione e copie a chave exibida.'))}
+ else{alert('Seu navegador não permite copiar automaticamente. Selecione e copie a chave exibida.')}
+}
+function previewPixQrUrl(){
+ const u=document.getElementById('adminPixQrUrl').value.trim();
+ document.getElementById('adminPixQrPreview').innerHTML=/^https?:\/\//i.test(u)?`<img src="${esc(u)}" alt="Prévia do QR Code" style="max-width:180px;max-height:180px">`:'';
+}
+function previewPixQrFile(){
+ const f=document.getElementById('adminPixQrFile').files[0];if(!f)return;
+ const reader=new FileReader();reader.onload=()=>document.getElementById('adminPixQrPreview').innerHTML=`<img src="${reader.result}" alt="Prévia do QR Code" style="max-width:180px;max-height:180px">`;reader.readAsDataURL(f);
+}
+async function savePixSettings(){
+ const pixKey=document.getElementById('adminPixKey').value.trim();
+ let qrCode=document.getElementById('adminPixQrUrl').value.trim();
+ const whatsapp=document.getElementById('adminWhatsapp').value.replace(/\D/g,'');
+ const file=document.getElementById('adminPixQrFile').files[0];
+ if(qrCode&&!/^https?:\/\//i.test(qrCode)){alert('O link do QR Code deve começar com https:// ou http://');return}
+ if(whatsapp&&whatsapp.length<12){alert('Informe o WhatsApp com código do país, DDD e número. Ex.: 5581999999999');return}
+ if(file){if(!file.type.startsWith('image/')){alert('Selecione uma imagem válida para o QR Code.');return}try{qrCode=await compressImage(file)}catch(e){alert('Não foi possível carregar o QR Code.');return}}
+ else if(!qrCode)qrCode=pixSettings.qrCode||'';
+ const settings={id:1,chave_pix:pixKey,qr_code:qrCode,whatsapp};
+ const {error}=await supabaseClient.from('configuracoes').upsert(settings,{onConflict:'id'});
+ if(error){alert('Não foi possível salvar as configurações. Confira se criou a tabela configuracoes no Supabase. Detalhe: '+error.message);return}
+ pixSettings={pixKey,qrCode,whatsapp};
+ renderPixPublic();
+ document.getElementById('adminPixQrFile').value='';
+ alert('Configurações de Pix e WhatsApp salvas!');
+}
+function sendPixWhatsApp(){
+ const name=document.getElementById('pixGuestName').value.trim();
+ const amount=Number(document.getElementById('pixAmount').value);
+ if(name.length<2){alert('Informe seu nome.');return}
+ if(!Number.isFinite(amount)||amount<60){alert('O valor mínimo para presentear por Pix é R$ 60,00.');return}
+ if(!pixSettings.whatsapp){alert('O WhatsApp ainda não foi configurado.');return}
+ const value=amount.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ const msg=`Olá, Junior e Vittoria! Sou ${name}. Quero presentear vocês com um Pix de ${value} para ajudar na casa nova. ❤️`;
+ window.open(`https://wa.me/${pixSettings.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+}
 async function loadCloud(){
  try{
   const [{data:giftRows,error:giftError},{data:reservationRows,error:reservationError}]=await Promise.all([
@@ -144,11 +236,27 @@ function categories(){let cs=[...new Set(gifts.map(g=>g.cat))].sort(),sel=docume
 function showModal(s){document.getElementById('modal').innerHTML=`<div class="modalbg" id="bg"><div class="modal">${s}</div></div>`;document.getElementById('bg').onclick=e=>{if(e.target.id==='bg')closeModal()}}
 function closeModal(){document.getElementById('modal').innerHTML=''}
 function reserve(id){let g=gifts.find(x=>x.id===id);if(!g||!g.available)return;showModal(`<h2>Selecionar presente</h2><p>Você escolheu <b>${esc(g.name)}</b>.</p><p class="help">Informe seu nome para que saibamos quem ficará responsável por esse presente.</p><div class="field"><label>Seu nome</label><input id="guestname" placeholder="Nome e sobrenome" maxlength="100"></div><div class="actions"><button class="btn alt" onclick="closeModal()">Cancelar</button><button class="btn" onclick="confirmReserve(${id})">Confirmar seleção</button></div>`)}
-async function confirmReserve(id){let name=document.getElementById('guestname').value.trim();if(name.length<2){alert('Informe seu nome.');return}let g=gifts.find(x=>x.id===id);if(!g||!g.available||reservations.some(r=>r.giftId===id)){alert('Este presente já foi selecionado.');closeModal();render();return}let r={id:Date.now(),giftId:id,name,created:new Date().toISOString()};g.available=false;reservations.push(r);if(!await save()){g.available=true;reservations=reservations.filter(x=>x.id!==r.id);return}alert('Presente selecionado! Obrigada pelo carinho.');closeModal();render();if(document.getElementById('dash').classList.contains('hidden')===false)dashboard()}
+async function confirmReserve(id){
+ let name=document.getElementById('guestname').value.trim();
+ if(name.length<2){alert('Informe seu nome.');return}
+ let g=gifts.find(x=>x.id===id);
+ if(!g||!g.available||reservations.some(r=>r.giftId===id)){alert('Este presente já foi selecionado.');closeModal();render();return}
+ const waTab=pixSettings.whatsapp?window.open('about:blank','_blank'):null;
+ let r={id:Date.now(),giftId:id,name,created:new Date().toISOString()};
+ g.available=false;reservations.push(r);
+ if(!await save()){g.available=true;reservations=reservations.filter(x=>x.id!==r.id);if(waTab)waTab.close();return}
+ alert('Presente selecionado! Obrigada pelo carinho.');
+ closeModal();render();
+ if(document.getElementById('dash').classList.contains('hidden')===false)dashboard();
+ if(waTab){
+  const msg=`Olá, Junior e Vittoria! Sou ${name} e acabei de selecionar o presente: ${g.name}. ❤️`;
+  waTab.location.href=`https://wa.me/${pixSettings.whatsapp}?text=${encodeURIComponent(msg)}`;
+ }
+}
 function openAdmin(){document.getElementById('guest').classList.add('hidden');document.getElementById('admin').classList.remove('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('dash').classList.add('hidden')}
 function back(){document.getElementById('admin').classList.add('hidden');document.getElementById('guest').classList.remove('hidden')}
 function login(){if(document.getElementById('admuser').value==='NewCasa'&&document.getElementById('admpass').value==='0413'){sessionStorage.setItem('junior_vittoria_admin','1');dashboard()}else document.getElementById('loginerr').textContent='Login ou senha incorretos.'}
-function dashboard(){document.getElementById('login').classList.add('hidden');document.getElementById('dash').classList.remove('hidden');document.getElementById('nitems').textContent=gifts.length;document.getElementById('nres').textContent=reservations.length;document.getElementById('navailable').textContent=gifts.filter(g=>g.available).length;document.getElementById('rows').innerHTML=reservations.map(r=>{let g=gifts.find(x=>x.id===r.giftId);return `<tr><td>${esc(r.name)}</td><td>${esc(g?.name||'Item removido')}</td><td>${new Date(r.created).toLocaleString('pt-BR')}</td><td><button class="btn red" onclick="release(${r.id})">Liberar</button></td></tr>`}).join('')||'<tr><td colspan="4">Nenhum presente selecionado ainda.</td></tr>';document.getElementById('giftrows').innerHTML=gifts.map(g=>`<tr><td>${g.imageUrl?`<img class="thumb" src="${esc(g.imageUrl)}" alt="">`:'—'}</td><td>${esc(g.name)}<br><span class="help">${esc(g.cat)}</span></td><td>${g.available?'Disponível':'Selecionado'}</td><td><div class="admin-tools"><button class="btn alt" onclick="editGift(${g.id})">Editar</button><button class="btn red" onclick="deleteGift(${g.id})">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="4">Nenhum presente cadastrado.</td></tr>'}
+function dashboard(){document.getElementById('login').classList.add('hidden');document.getElementById('dash').classList.remove('hidden');document.getElementById('adminPixKey').value=pixSettings.pixKey||'';document.getElementById('adminPixQrUrl').value=(pixSettings.qrCode||'').startsWith('data:')?'':(pixSettings.qrCode||'');document.getElementById('adminWhatsapp').value=pixSettings.whatsapp||'';document.getElementById('adminPixQrPreview').innerHTML=pixSettings.qrCode?`<img src="${esc(pixSettings.qrCode)}" alt="QR Code" style="max-width:180px;max-height:180px">`:'';document.getElementById('nitems').textContent=gifts.length;document.getElementById('nres').textContent=reservations.length;document.getElementById('navailable').textContent=gifts.filter(g=>g.available).length;document.getElementById('rows').innerHTML=reservations.map(r=>{let g=gifts.find(x=>x.id===r.giftId);return `<tr><td>${esc(r.name)}</td><td>${esc(g?.name||'Item removido')}</td><td>${new Date(r.created).toLocaleString('pt-BR')}</td><td><button class="btn red" onclick="release(${r.id})">Liberar</button></td></tr>`}).join('')||'<tr><td colspan="4">Nenhum presente selecionado ainda.</td></tr>';document.getElementById('giftrows').innerHTML=gifts.map(g=>`<tr><td>${g.imageUrl?`<img class="thumb" src="${esc(g.imageUrl)}" alt="">`:'—'}</td><td>${esc(g.name)}<br><span class="help">${esc(g.cat)}</span></td><td>${g.available?'Disponível':'Selecionado'}</td><td><div class="admin-tools"><button class="btn alt" onclick="editGift(${g.id})">Editar</button><button class="btn red" onclick="deleteGift(${g.id})">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="4">Nenhum presente cadastrado.</td></tr>'}
 async function release(id){if(!confirm('Deseja liberar este presente para que outra pessoa possa selecioná-lo?'))return;let r=reservations.find(x=>x.id===id),g=gifts.find(x=>x.id===r?.giftId);if(g)g.available=true;reservations=reservations.filter(x=>x.id!==id);const {error}=await supabaseClient.from('reservas').delete().eq('id',Number(id));if(error){alert('Não foi possível liberar no banco online: '+error.message);return}await save();dashboard();render()}
 function clearGiftForm(){['editid','newname','newcat','newimageurl','newimagefile'].forEach(id=>document.getElementById(id).value='');document.getElementById('formtitle').textContent='Adicionar presente';document.getElementById('savegiftbtn').textContent='Salvar presente';document.getElementById('imagepreview').innerHTML='<span class="help">A foto aparecerá aqui</span>'}
 function previewSelectedImage(){let f=document.getElementById('newimagefile').files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{document.getElementById('imagepreview').innerHTML=`<img src="${reader.result}" alt="Prévia" style="display:block;max-width:88%;max-height:105px;width:auto;height:auto;object-fit:contain">`};reader.readAsDataURL(f)}
@@ -161,6 +269,6 @@ function exportData(){let data={gifts,reservations,exportedAt:new Date().toISOSt
 function logout(){sessionStorage.removeItem('junior_vittoria_admin');back()}
 (async function startApp(){
  document.getElementById('grid').innerHTML='<div class="empty-state"><h3>Carregando a lista de presentes…</h3><p>Aguarde um instante.</p></div>';
- try{await loadCloud();categories();render();if(sessionStorage.getItem('junior_vittoria_admin')==='1')dashboard();}
+ try{await loadCloud();await loadPixSettings();categories();render();if(sessionStorage.getItem('junior_vittoria_admin')==='1')dashboard();}
  catch(e){document.getElementById('grid').innerHTML='<div class="empty-state"><h3>Não foi possível carregar a lista</h3><p>Atualize a página depois de conferir a configuração do banco de dados.</p></div>';}
 })();</script></body></html>
